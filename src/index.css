@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5e0f30;
+  --color-primary-hover: #450b23;
+  --color-secondary: #f6b3c8;
+  --color-accent: #a96fa3;
+  --color-rose-tint: #fde3ec;
+  --color-rose-soft: #f5e6ec;
+  --color-bg-page: #fff7f8;
+  --color-bg-surface: #ffffff;
+  --color-border-warm: #ebd5dd;
+  --color-border-default: #d4c3c9;
+  --color-text-primary: #2d1a21;
+  --color-text-muted: #6a4754;
+  --color-text-subtle: #9e8b92;
+  --color-success: #1e7e34;
+  --color-success-bg: #e6f4ea;
+  --color-success-border: #cfe7d4;
+  --color-danger: #b3261e;
+  --color-danger-bg: #fdecec;
+  --color-danger-border: #f5c2c0;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fef4dd;
+  --color-warning-border: #f3dfb2;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-card-soft: 0 1px 3px 0 rgba(75, 18, 40, 0.03), 0 4px 16px 0 rgba(75, 18, 40, 0.05);
+  --shadow-card-hover: 0 4px 10px 0 rgba(75, 18, 40, 0.06), 0 14px 28px 0 rgba(75, 18, 40, 0.09);
+  --shadow-floating: 0 8px 24px 0 rgba(75, 18, 40, 0.12);
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.card-soft {
+  background-color: #ffffff;
+  border: 1px solid #ebd5dd;
+  box-shadow: 0 1px 3px 0 rgba(75, 18, 40, 0.03), 0 4px 16px 0 rgba(75, 18, 40, 0.05);
+}
+
+.card-soft-hover {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease;
+}
+
+.card-soft-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px 0 rgba(75, 18, 40, 0.06), 0 14px 28px 0 rgba(75, 18, 40, 0.09);
+  border-color: #d4c3c9;
+}
+
+/* Custom Bloomify range slider */
+input[type="range"].bloomify-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].bloomify-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #5e0f30;
+  box-shadow: 0 2px 8px rgba(75, 18, 40, 0.2);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].bloomify-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 12px rgba(75, 18, 40, 0.28);
+}
+
+input[type="range"].bloomify-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+
+input[type="range"].bloomify-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #5e0f30;
+  box-shadow: 0 2px 8px rgba(75, 18, 40, 0.2);
+  cursor: grab;
+}
+
+/* Smooth fade-in and subtle float animations */
+@keyframes bloom-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bloom-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(8px);
+  }
+  70% {
+    transform: scale(1.04) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bloom-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: bloom-fade-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes stem-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-stem-enter {
+  animation: stem-enter 0.34s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.animate-toast-in {
+  animation: bloom-toast-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Subtle linen/paper texture for greeting card */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(75, 18, 40, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(184, 142, 179, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
